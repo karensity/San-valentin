@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>San Valentín 💘</title>
+
+<style>
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-family: Arial;
+    background: #ffe6f0;
+    overflow: auto;
+}
+
+/* Corazones */
+.hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: fall linear;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(120vh);
+        opacity: 0;
+    }
+}
+
+.contenido {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+button {
+    font-size: 20px;
+    padding: 10px 20px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+#no {
+    position: absolute;
+}
+
+.foto {
+    display: block;
+    margin: 20px auto;
+    width: 300px;
+    max-width: 90%;
+    border-radius: 0;
+}
+
+/* Memes */
+#memes img {
+    position: absolute;
+    width: 200px;
+    z-index: 5;
+}
+
+/* Pantalla final */
+.final {
+    display: none;
+    position: relative;
+    z-index: 3;
+    text-align: center;
+}
+
+.final h1 {
+    font-size: 50px;
+    color: #ff4d6d;
+    margin-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts"></div>
+
+<div class="contenido" id="contenido">
+    <h1>¿Quieres ser mi San Valentín? 💖</h1>
+    <img src="San_valentin.jpg" class="foto">
+
+    <button id="yes">Sí</button>
+    <button id="no">No</button>
+
+    <div id="memes"></div>
+</div>
+
+<div class="final" id="final">
+    <h1>TE AMO 💖</h1>
+    <img src="teamo.jpg" class="foto">
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const contenido = document.querySelector(".contenido");
+const final = document.getElementById("final");
+
+let intentos = 0;
+const maxIntentos = 6;
+
+// BOTÓN NO travieso 😈
+noBtn.addEventListener("mouseover", () => {
+    intentos++;
+
+    // Si ya llegó al límite → se convierte en SÍ 💘
+    if (intentos >= maxIntentos) {
+        noBtn.innerText = "Sí 💖";
+        noBtn.style.backgroundColor = "#ff4d6d";
+        noBtn.style.color = "white";
+        noBtn.style.position = "static";
+        noBtn.style.cursor = "pointer";
+
+        // Quitar el movimiento
+        noBtn.replaceWith(noBtn.cloneNode(true));
+        const newYes = document.querySelector("button:last-of-type");
+
+        newYes.addEventListener("click", () => {
+            contenido.style.display = "none";
+            final.style.display = "block";
+        });
+
+        return;
+    }
+
+    // Movimiento controlado
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    // Memes 😂
+    const memes = ["meme1.jpg", "meme2.jpg"];
+    const meme = document.createElement("img");
+
+    meme.src = memes[Math.floor(Math.random() * memes.length)];
+    meme.style.left = Math.random() * (window.innerWidth - 220) + "px";
+    meme.style.top = Math.random() * (window.innerHeight - 220) + "px";
+    meme.style.position = "absolute";
+    meme.style.width = "200px";
+    meme.style.zIndex = 5;
+
+    document.getElementById("memes").appendChild(meme);
+
+    setTimeout(() => meme.remove(), 2000);
+});
+
+// BOTÓN SÍ original 💖
+yesBtn.addEventListener("click", () => {
+    alert("Cochino 👹");
+    contenido.style.display = "none";
+    final.style.display = "block";
+});
+
+// Corazones 💘
+const heartsContainer = document.querySelector(".hearts");
+
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 25 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 5 + 5 + "s";
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}, 300);
+</script>
